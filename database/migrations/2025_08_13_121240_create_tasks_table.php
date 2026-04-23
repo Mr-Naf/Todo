@@ -11,8 +11,8 @@ return new class extends Migration
     {
         Schema::create('todos', function (Blueprint $table) {
             $table->id();
-            $table->string('title', 222);
-            $table->enum('status',[0,1]);
+            $table->string('title', 255);
+            $table->tinyInteger('status')->default(0)->comment('0 = pending, 1 = completed');
             $table->timestamps();
         });
     }
